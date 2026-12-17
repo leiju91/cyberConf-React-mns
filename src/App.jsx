@@ -1,7 +1,68 @@
 import "./App.css";
+import { useState } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+
+import HomePage from "./pages/HomePage";
+import LoginPage from "./pages/LoginPage";
+import AdminPage from "./pages/AdminPage";
+
+import Navbar from "./components/Navbar";
 
 function App() {
-  return <></>;
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem("user");
+    return saved ? JSON.parse(saved) : null;
+  });
+
+  const handleLogin = (userData, token) => {
+    setUser(userData);
+    localStorage.setItem("user", JSON.stringify(userData));
+    localStorage.setItem("token", token);
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+  };
+
+  const isAdmin = user?.role === "admin";
+  return (
+    <>
+      <BrowserRouter>
+        <div className="min-h-screen bg-slate-50">
+          <Navbar user={user} isAdmin={isAdmin} onLogout={handleLogout} />
+
+          <main className="container mx-auto px-4 py-8">
+            <Routes>
+              {/* Page publique */}
+              <Route path="/" element={<HomePage isAdmin={isAdmin} />} />
+
+              {/* Connexion (redirige vers l'accueil si déjà connecté) */}
+              <Route
+                path="/login"
+                element={
+                  !user ? (
+                    <LoginPage onLogin={handleLogin} />
+                  ) : (
+                    <Navigate to="/" />
+                  )
+                }
+              />
+
+              {/* Route protégée Admin */}
+              <Route
+                path="/admin"
+                element={
+                  isAdmin ? <AdminPage /> : <Navigate to="/login" replace />
+                }
+              />
+            </Routes>
+          </main>
+        </div>
+      </BrowserRouter>
+    </>
+  );
 }
 
 export default App;
