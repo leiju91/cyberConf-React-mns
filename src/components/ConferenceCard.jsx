@@ -6,18 +6,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Link } from "react-router";
+import { formatConferenceDate } from "@/lib/formatDate";
 
 export default function ConferenceCard({ conference }) {
   const title = conference.title ?? "Conférence sans titre";
-  const rawDate = conference.date;
-  const timestamp = Date.parse(rawDate);
-  // Formate la date en français, ou affiche "Date à venir" si invalide
-  const date = !Number.isNaN(timestamp)
-    ? new Date(timestamp).toLocaleDateString("fr-FR", {
-        timeZone: "Europe/Paris",
-        dateStyle: "long",
-      })
-    : rawDate || "Date à venir";
+
   const speakers = Array.isArray(conference.speakers)
     ? conference.speakers
         .map((speaker) =>
@@ -28,7 +23,7 @@ export default function ConferenceCard({ conference }) {
     : typeof conference.speakers === "string"
       ? conference.speakers
       : "";
-  const description = conference.description ?? conference.descriptionCourte;
+
   const locationData = conference.osMap;
   const location =
     typeof locationData === "string"
@@ -47,9 +42,16 @@ export default function ConferenceCard({ conference }) {
     <Card className="flex flex-col justify-between">
       <CardHeader>
         <div className="flex flex-col items-center justify-between gap-2">
+          <div className="overflow-hidden">
+            <img
+              className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
+              src={conference.img}
+              alt={conference.description}
+            />
+          </div>
           <CardTitle className="text-xl">{title}</CardTitle>
           <span className="px-2.5 py-1 text-xs text-secondary-foreground">
-            {date}
+            {formatConferenceDate(conference.date)}
           </span>
         </div>
         {speakers && <CardDescription>Par {speakers}</CardDescription>}
@@ -57,12 +59,17 @@ export default function ConferenceCard({ conference }) {
 
       <CardContent>
         <p className="line-clamp-3 text-sm text-muted-foreground">
-          {description || "Aucune description disponible."}
+          {conference.description || "Aucune description disponible."}
         </p>
       </CardContent>
 
-      <CardFooter className="text-xs text-muted-foreground">
-        Lieu : {location}
+      <CardFooter className="flex flex-col gap-3 text-xs text-muted-foreground">
+        <span>Lieu : {location}</span>
+        <Link to={`/conferences/${conference.id}`}>
+          <Button className="cursor-pointer" variant="outline">
+            Voir le détail
+          </Button>
+        </Link>
       </CardFooter>
     </Card>
   );

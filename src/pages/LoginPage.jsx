@@ -1,10 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import { login } from "../servicies/authApi";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import AuthForm from "@/components/AuthForm";
 
 export default function LoginPage({ onLogin }) {
   const [id, setId] = useState("");
@@ -41,48 +38,31 @@ export default function LoginPage({ onLogin }) {
   };
 
   return (
-    <div className="flex justify-center pt-10">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle className="text-2xl text-center">Connexion</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && (
-              <p className="rounded bg-red-50 p-3 text-sm text-red-600">
-                {error}
-              </p>
-            )}
-
-            <div className="space-y-2">
-              <Label htmlFor="id">Identifiant</Label>
-              <Input
-                id="id"
-                type="text"
-                placeholder="Votre identifiant"
-                value={id}
-                onChange={(e) => setId(e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Connexion en cours..." : "Se connecter"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+    <AuthForm
+      title="Connexion"
+      fields={[
+        {
+          id: "id",
+          label: "Identifiant",
+          placeholder: "Votre identifiant",
+          value: id,
+          onChange: (event) => setId(event.target.value),
+          autoComplete: "username",
+        },
+        {
+          id: "password",
+          label: "Mot de passe",
+          type: "password",
+          value: password,
+          onChange: (event) => setPassword(event.target.value),
+          autoComplete: "current-password",
+        },
+      ]}
+      error={error}
+      loading={loading}
+      onSubmit={handleSubmit}
+      submitLabel="Se connecter"
+      loadingLabel="Connexion en cours..."
+    />
   );
 }

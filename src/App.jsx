@@ -2,12 +2,13 @@ import "./App.css";
 import { useState } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 
-import HomePage from "./pages/HomePage";
-import LoginPage from "./pages/LoginPage";
-import AdminPage from "./pages/AdminPage";
-import SignupPage from "./pages/SignUpPage";
+import HomePage from "@/pages/HomePage";
+import LoginPage from "@/pages/LoginPage";
+import AdminPage from "@/pages/AdminPage";
+import SignupPage from "@/pages/SignUpPage";
+import ConferenceDetailPage from "@/pages/ConferenceDetailPage";
 
-import Navbar from "./components/Navbar";
+import Navbar from "@/components/Navbar";
 
 function App() {
   const [user, setUser] = useState(() => {
@@ -39,6 +40,11 @@ function App() {
             <Routes>
               {/* Page Home */}
               <Route path="/" element={<HomePage isAdmin={isAdmin} />} />
+              {/* Page details conf */}
+              <Route
+                path="/conferences/:id"
+                element={<ConferenceDetailPage />}
+              />
 
               {/* Connexion (redirige vers l'accueil si déjà connecté) */}
               <Route
