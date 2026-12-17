@@ -10,6 +10,8 @@ export default function HomePage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
+
+    // active : annule la mise à jour de l'écran si l'utilisateur change de page avant que l'API reponded.
     let active = true;
 
     async function loadConferences() {
@@ -44,7 +46,7 @@ export default function HomePage() {
   }, []);
 
   const filteredConferences = conferences.filter((conf) =>
-    String(conf.title ?? conf.titre ?? "")
+    String(conf.title ?? "")
       .toLowerCase()
       .includes(search.toLowerCase()),
   );
@@ -77,8 +79,9 @@ export default function HomePage() {
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredConferences.map((conf, index) => (
+            // On prend l'index si pas id
             <ConferenceCard
-              key={conf.id ?? conf._id ?? `conference-${index}`}
+              key={conf.id ?? `conference-${index}`}
               conference={conf}
             />
           ))}
