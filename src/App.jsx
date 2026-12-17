@@ -6,6 +6,7 @@ import HomePage from "@/pages/HomePage";
 import LoginPage from "@/pages/LoginPage";
 import AdminPage from "@/pages/AdminPage";
 import SignupPage from "@/pages/SignUpPage";
+import NotFoundPage from "@/pages/NotFoundPage";
 import ConferenceDetailPage from "@/pages/ConferenceDetailPage";
 
 import Navbar from "@/components/Navbar";
@@ -71,6 +72,8 @@ function App() {
                   isAdmin ? <AdminPage /> : <Navigate to="/login" replace />
                 }
               />
+              <Route path="/404" element={<NotFoundPage />} />
+              <Route path="*" element={<Navigate to="/404" replace />} />
             </Routes>
           </main>
         </div>

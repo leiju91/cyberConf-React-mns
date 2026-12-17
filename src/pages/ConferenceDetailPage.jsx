@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link, Navigate } from "react-router";
 import { getConfById } from "@/servicies/confApi";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -11,18 +11,26 @@ export default function ConferenceDetailPage() {
   const [conference, setConference] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
     let active = true;
 
     async function loadConference() {
-      const { data, error } = await getConfById(id);
+      const { data, error, status } = await getConfById(id);
       if (!active) return;
 
-      if (error) {
+      if (status === 404) {
+        setNotFound(true);
+      } else if (error) {
         setError(error);
       } else {
-        setConference(data?.conference ?? data?.data ?? data);
+        const result = data?.conference ?? data?.data ?? data;
+        if (result) {
+          setConference(result);
+        } else {
+          setNotFound(true);
+        }
       }
       setLoading(false);
     }
@@ -33,11 +41,11 @@ export default function ConferenceDetailPage() {
     };
   }, [id]);
 
+  if (notFound) return <Navigate to="/404" replace />;
   if (loading) return <p className="text-center">Chargement des détails...</p>;
   if (error)
     return <p className="text-center text-red-500">Erreur : {error}</p>;
-  if (!conference)
-    return <p className="text-center">Conférence introuvable.</p>;
+  if (!conference) return <Navigate to="/404" replace />;
 
   const speakers = Array.isArray(conference.speakers)
     ? conference.speakers

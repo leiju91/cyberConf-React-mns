@@ -19,13 +19,20 @@ export async function getConfById(id) {
   const URL = `${BASE}/conference/${id}`;
   try {
     const res = await fetch(URL);
+    if (res.status === 404) {
+      return { data: null, error: null, status: 404 };
+    }
     if (!res.ok) {
       throw new Error("Erreur HTTP : " + res.status);
     }
     const data = await res.json();
-    return { data, error: null };
+    return { data, error: null, status: res.status };
   } catch (error) {
     console.error(error);
-    return { data: null, error: "Impossible de charger la conférence" };
+    return {
+      data: null,
+      error: error instanceof Error ? error.message : "Impossible de charger la conférence",
+      status: null,
+    };
   }
 }
