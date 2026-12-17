@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import AdminPage from "./pages/AdminPage";
+import SignupPage from "./pages/SignUpPage";
 
 import Navbar from "./components/Navbar";
 
@@ -26,7 +27,8 @@ function App() {
     localStorage.removeItem("token");
   };
 
-  const isAdmin = user?.role === "admin";
+  const isAdmin = user?.type === "admin";
+
   return (
     <>
       <BrowserRouter>
@@ -35,7 +37,7 @@ function App() {
 
           <main className="container mx-auto px-4 py-8">
             <Routes>
-              {/* Page publique */}
+              {/* Page Home */}
               <Route path="/" element={<HomePage isAdmin={isAdmin} />} />
 
               {/* Connexion (redirige vers l'accueil si déjà connecté) */}
@@ -48,6 +50,12 @@ function App() {
                     <Navigate to="/" />
                   )
                 }
+              />
+
+              {/* Creation de compte */}
+              <Route
+                path="/signup"
+                element={!user ? <SignupPage /> : <Navigate to="/" />}
               />
 
               {/* Route protégée Admin */}

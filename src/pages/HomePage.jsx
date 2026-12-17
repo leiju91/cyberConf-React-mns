@@ -63,7 +63,7 @@ export default function HomePage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <h1 className="font-heading text-3xl font-bold text-foreground">
-          Prochaines Conférences
+          Les Conférences
         </h1>
         <Input
           placeholder="Rechercher une conférence..."

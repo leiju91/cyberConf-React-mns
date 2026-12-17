@@ -13,9 +13,19 @@ export default function Navbar({ user, isAdmin, onLogout }) {
   return (
     <nav className="border-b border-border bg-background px-6 py-4 shadow-sm">
       <div className="container mx-auto flex items-center justify-between">
-        <Link to="/" className="font-heading text-xl font-bold text-foreground">
-          Conférences
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            to="/"
+            className="font-heading text-xl font-bold text-foreground"
+          >
+            Conférences
+          </Link>
+          {user && (
+            <span className="text-sm text-muted-foreground">
+              Bienvenue {user._id} !
+            </span>
+          )}
+        </div>
 
         <div className="flex items-center gap-4">
           <Link
@@ -36,9 +46,14 @@ export default function Navbar({ user, isAdmin, onLogout }) {
               Déconnexion
             </Button>
           ) : (
-            <Link to="/login">
-              <Button>Connexion</Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link to="/signup">
+                <Button variant="outline">Créer un compte</Button>
+              </Link>
+              <Link to="/login">
+                <Button>Connexion</Button>
+              </Link>
+            </div>
           )}
         </div>
       </div>
