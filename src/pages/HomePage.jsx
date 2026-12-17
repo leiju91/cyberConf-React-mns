@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getAllConf } from "../servicies/api";
+import { getAllConf } from "../servicies/confApi";
 import ConferenceCard from "../components/ConferenceCard";
 import { Input } from "@/components/ui/input";
 
@@ -10,7 +10,6 @@ export default function HomePage() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-
     // active : annule la mise à jour de l'écran si l'utilisateur change de page avant que l'API reponded.
     let active = true;
 
