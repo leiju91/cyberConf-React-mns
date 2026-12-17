@@ -51,29 +51,29 @@ export default function HomePage() {
 
   if (loading)
     return (
-      <p className="text-center text-slate-500">
+      <p className="text-center text-muted-foreground">
         Chargement des conférences...
       </p>
     );
   if (error)
-    return <p className="text-center text-red-500">Erreur : {error}</p>;
+    return <p className="text-center text-destructive">Erreur : {error}</p>;
 
   return (
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <h1 className="text-3xl font-bold text-slate-900">
+        <h1 className="font-heading text-3xl font-bold text-foreground">
           Prochaines Conférences
         </h1>
         <Input
           placeholder="Rechercher une conférence..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="max-w-xs bg-white"
+          className="max-w-xs bg-card"
         />
       </div>
 
       {filteredConferences.length === 0 ? (
-        <p className="text-slate-500">Aucune conférence trouvée.</p>
+        <p className="text-muted-foreground">Aucune conférence trouvée.</p>
       ) : (
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredConferences.map((conf, index) => (

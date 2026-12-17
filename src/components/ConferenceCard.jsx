@@ -56,12 +56,12 @@ export default function ConferenceCard({ conference }) {
       </CardHeader>
 
       <CardContent>
-        <p className="text-sm text-slate-600 line-clamp-3">
+        <p className="line-clamp-3 text-sm text-muted-foreground">
           {description || "Aucune description disponible."}
         </p>
       </CardContent>
 
-      <CardFooter className="text-xs text-slate-500">
+      <CardFooter className="text-xs text-muted-foreground">
         Lieu : {location}
       </CardFooter>
     </Card>
