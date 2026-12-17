@@ -16,3 +16,4 @@ export function formatConferenceDate(rawDate) {
     dateStyle: "long",
   });
 }
+
