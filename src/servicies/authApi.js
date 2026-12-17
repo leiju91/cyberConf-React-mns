@@ -70,7 +70,7 @@ export async function getAllUsers() {
     return { data: null, error: error.message };
   }
 }
-
+// Changer le rôle d'un utilisateur (user <-> admin)
 export async function updateUserType(id, newType) {
   try {
     const res = await fetch(`${BASE}/usertype/${id}`, {

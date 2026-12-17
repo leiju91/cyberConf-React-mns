@@ -36,9 +36,14 @@ export default function Navbar({ user, isAdmin, onLogout }) {
           </Link>
 
           {isAdmin && (
-            <Link to="/admin">
-              <Button variant="outline">Espace Admin</Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link to="/admin">
+                <Button variant="outline">Admin Conférences</Button>
+              </Link>
+              <Link to="/admin/users">
+                <Button variant="outline">Admin Utilisateurs</Button>
+              </Link>
+            </div>
           )}
 
           {user ? (
