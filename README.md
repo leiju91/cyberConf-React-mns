@@ -1,16 +1,27 @@
-# React + Vite
+# CyberConf
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Petite application pour consulter des conférences. On peut aussi créer un compte et, avec un compte admin, gérer les conférences et les utilisateurs.
 
-Currently, two official plugins are available:
+## Lancer le projet
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+```
 
-## React Compiler
+À la racine du projet, crée un fichier `.env` et ajoute l’adresse de ton API :
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```env
+VITE_API_BASE_URL=http://adresse-de-ton-api
+```
 
-## Expanding the ESLint configuration
+Puis lance l’application :
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev
+```
+
+## Commandes utiles
+
+- `npm run dev` : lancer en local
+- `npm run build` : préparer la version de production
+- `npm run lint` : vérifier le code
