@@ -14,7 +14,7 @@ export async function getAllConf() {
     return { data: null, error: "Impossible de charger les conférences" };
   }
 }
-//Attention au singulier on va chercher un id en particulier
+
 export async function getConfById(id) {
   const URL = `${BASE}/conference/${id}`;
   try {
@@ -31,8 +31,63 @@ export async function getConfById(id) {
     console.error(error);
     return {
       data: null,
-      error: error instanceof Error ? error.message : "Impossible de charger la conférence",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Impossible de charger la conférence",
       status: null,
     };
+  }
+}
+// On recupere l'authentification
+function getAuthHeaders() {
+  const token = localStorage.getItem("token");
+  return {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${token}`,
+  };
+}
+// Creation d'un conf en tant qu admin
+export async function createConf(confData) {
+  try {
+    const res = await fetch(`${BASE}/conference`, {
+      method: "POST",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(confData),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Erreur lors de la création");
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
+}
+// Modifier
+export async function updateConf(id, confData) {
+  try {
+    const res = await fetch(`${BASE}/conference/${id}`, {
+      method: "PATCH",
+      headers: getAuthHeaders(),
+      body: JSON.stringify(confData),
+    });
+    const data = await res.json();
+    if (!res.ok)
+      throw new Error(data.message || "Erreur lors de la modification");
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
+}
+//Supprimer
+export async function deleteConf(id) {
+  try {
+    const res = await fetch(`${BASE}/conference/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+    if (!res.ok) throw new Error("Erreur lors de la suppression");
+    return { error: null };
+  } catch (error) {
+    return { error: error.message };
   }
 }
