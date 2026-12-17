@@ -1,4 +1,6 @@
-const BASE = import.meta.env.VITE_API_BASE_URL;
+import { API_BASE_URL, getAuthHeaders } from "./apiHelpers";
+
+const BASE = API_BASE_URL;
 
 // Connexion login
 export async function login(id, password) {
@@ -52,5 +54,49 @@ export async function signup(id, password) {
       data: null,
       error: error.message || "Impossible de créer le compte",
     };
+  }
+}
+
+export async function getAllUsers() {
+  try {
+    const res = await fetch(`${BASE}/users`, {
+      headers: getAuthHeaders(),
+    });
+    const data = await res.json();
+    if (!res.ok)
+      throw new Error(data.message || "Impossible de charger les utilisateurs");
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
+}
+
+export async function updateUserType(id, newType) {
+  try {
+    const res = await fetch(`${BASE}/usertype/${id}`, {
+      method: "PATCH",
+      headers: getAuthHeaders(),
+      body: JSON.stringify({ newType, type: newType }),
+    });
+    const data = await res.json();
+    if (!res.ok)
+      throw new Error(data.message || "Erreur lors du changement de rôle");
+    return { data, error: null };
+  } catch (error) {
+    return { data: null, error: error.message };
+  }
+}
+
+export async function deleteUser(id) {
+  try {
+    const res = await fetch(`${BASE}/user/${id}`, {
+      method: "DELETE",
+      headers: getAuthHeaders(),
+    });
+    if (!res.ok)
+      throw new Error("Erreur lors de la suppression de l'utilisateur");
+    return { error: null };
+  } catch (error) {
+    return { error: error.message };
   }
 }

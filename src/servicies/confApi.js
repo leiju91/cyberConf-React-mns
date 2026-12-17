@@ -1,4 +1,6 @@
-const BASE = import.meta.env.VITE_API_BASE_URL;
+import { API_BASE_URL, getAuthHeaders } from "./apiHelpers";
+
+const BASE = API_BASE_URL;
 
 export async function getAllConf() {
   const URL = `${BASE}/conferences`;
@@ -39,14 +41,7 @@ export async function getConfById(id) {
     };
   }
 }
-// On recupere l'authentification
-function getAuthHeaders() {
-  const token = localStorage.getItem("token");
-  return {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`,
-  };
-}
+
 // Creation d'un conf en tant qu admin
 export async function createConf(confData) {
   try {
